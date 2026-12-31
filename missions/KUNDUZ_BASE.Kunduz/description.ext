@@ -1,0 +1,30 @@
+// Missionsangaben beim Übernehmen in eine neue Mission anpassen.
+onLoadName = "ALTIS BASE";
+onLoadMission = "SOCOM";
+author = "Rossebma";
+
+// Spielerslots
+disabledAI = 1;
+joinUnassigned = 1;
+
+// Respawn
+respawnOnStart = -1;
+
+// Administration
+allowFunctionsLog = 1;
+enableDebugConsole = 1;
+
+#include "config\version.hpp"
+// Für eine Mission ohne Patientengenerator diese Definition auskommentieren.
+#define SOCOM_WITH_MEDIC
+class SOCOM_Framework {
+    version = SOCOM_VERSION;
+};
+// Bei eigener CfgRemoteExec-Freigabeliste in deren Functions-Block:
+// #include "framework\CfgRemoteExec.hpp"
+class CfgFunctions {
+    #include "framework\CfgFunctions.hpp"
+    #ifdef SOCOM_WITH_MEDIC
+        #include "framework\medic-script\CfgFunctions.hpp"
+    #endif
+};
