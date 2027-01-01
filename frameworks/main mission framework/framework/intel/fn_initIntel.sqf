@@ -1,5 +1,6 @@
 // Load before Eden object init fields run.
 SOCOM_intelEntries = createHashMap;
+SOCOM_intelFilteredClasses = createHashMap;
 if (!SOCOM_intelEnabled) exitWith {};
 private _patches = configFile >> "CfgPatches";
 if (!isClass (_patches >> "ace_intelitems") || {!isClass (_patches >> "cba_events")}) exitWith {

@@ -1,7 +1,7 @@
 # Intel im SOCOM-Missionsframework
 
 1. Übernimm die Hauptvorlage in die Mission. ACE3 mit Intel Items und CBA_A3 müssen auf Server und Clients geladen sein.
-2. Platziere in Eden ein normales, vernetztes Objekt. Deaktiviere **Einfaches Objekt**. Trage für den Laptop im Init-Feld Folgendes ein.
+2. Platziere in Eden ein normales, vernetztes Requisit. Deaktiviere **Einfaches Objekt**. Trage für den Laptop im Init-Feld Folgendes ein.
 
 ```sqf
 [this, "INT_06"] call SOCOM_fnc_addIntel;
@@ -61,8 +61,9 @@ INT_02, INT_16 und INT_17 sind derzeit Textdokumente. Die Kartenreferenz in INT_
 ## Verhalten und Test auf dem Dedicated Server
 
 - Der Finder erhält ein ACE-Intelitem und öffnet es über die ACE-Selbstinteraktion. Es gibt keinen automatischen Briefingeintrag für die Gruppe.
-- Das Objekt bleibt stehen. Pro Objekt ist ein Fund möglich, auch wenn dieselbe ID auf mehreren Objekten verwendet wird. Der Zustand gilt bis zum Missionsneustart.
-- Teste mit zwei Spielern zuerst den Laptop. Beide müssen die Aktion sehen. Bei gleichzeitiger Benutzung darf nur ein Spieler das Dokument erhalten.
-- Prüfe bei einem später beitretenden Spieler, dass die Aktion am bereits durchsuchten Laptop fehlt.
+- Bei der Registrierung entfernt das Modul vorhandene Skriptaktionen, sperrt den Inventarzugriff am Objekt und blendet seine ACE-Klassenaktionen aus. Verwende Requisiten ohne fest eingebaute Arma-Aktionen wie Türen oder Fahrzeuge.
+- Nach erfolgreicher Übergabe löscht der Server das Objekt für alle Spieler. Mehrere Objekte mit derselben ID bleiben separate Funde.
+- Teste mit zwei Spielern zuerst den Laptop. Beide sollen am Laptop nur die Intel-Aktion sehen. Prüfe mit einem zweiten Laptop ohne Intel-ID, ob dessen ursprüngliche Aktionen weiter angezeigt werden. Bei gleichzeitiger Benutzung darf nur ein Spieler das Dokument erhalten.
+- Prüfe bei einem später beitretenden Spieler, dass der eingesammelte Laptop verschwunden ist.
 - Teste ein weiteres Objekt mit vollem Inventar. Nach dem Freimachen von Platz muss es weiter durchsuchbar sein.
 - Bei fehlender Aktion prüfe ID, Objektposition und RPT auf [SOCOM Intel]. Bei ausbleibender Antwort prüfe die RemoteExec-Freigabe.

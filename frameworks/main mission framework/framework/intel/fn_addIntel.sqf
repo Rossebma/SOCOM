@@ -13,21 +13,48 @@ if (!isNil {_object getVariable "SOCOM_intelID"}) exitWith {
 _object setVariable ["SOCOM_intelID", _id];
 _object setVariable ["SOCOM_intelOffset", _offset];
 if (!hasInterface) exitWith {true};
-private _action = [
-    "SOCOM_SearchIntel", (SOCOM_intelEntries get _id) select 0, "",
-    {
-        params ["_target", "_player"];
-        if (isServer) then {
-            [_target, _player] call SOCOM_fnc_collectIntel;
-        } else {
-            [_target, _player] remoteExecCall ["SOCOM_fnc_collectIntel", 2];
+[{
+    params ["_object", "_id", "_offset"];
+    if (isNull _object) exitWith {};
+
+    removeAllActions _object;
+    _object lockInventory true;
+    _object setVariable ["ace_interact_menu_actions", []];
+
+    // ACE caches config actions by type. Preserve the original modifier for other objects.
+    private _type = typeOf _object;
+    if !(_type in SOCOM_intelFilteredClasses) then {
+        [_object] call ace_interact_menu_fnc_compileMenu;
+        private _actions = ace_interact_menu_ActNamespace getOrDefault [_type, []];
+        private _filteredActions = _actions apply {
+            _x params ["_data", "_children"];
+            private _filteredData = +_data;
+            _filteredData set [10, compile format [
+                "if (!isNil {(_this select 0) getVariable 'SOCOM_intelID'}) exitWith {(_this select 3) set [4, {false}]}; _this call %1",
+                _data select 10
+            ]];
+            [_filteredData, _children]
         };
-    },
-    {
-        params ["_target"];
-        !(_target getVariable ["SOCOM_intelTaken", false])
-    },
-    {}, [], _offset, 3
-] call ace_interact_menu_fnc_createAction;
-[_object, 0, [], _action] call ace_interact_menu_fnc_addActionToObject;
+        ace_interact_menu_ActNamespace set [_type, _filteredActions];
+        SOCOM_intelFilteredClasses set [_type, true];
+    };
+
+    private _action = [
+        "SOCOM_SearchIntel", (SOCOM_intelEntries get _id) select 0, "",
+        {
+            params ["_target", "_player"];
+            if (isServer) then {
+                [_target, _player] call SOCOM_fnc_collectIntel;
+            } else {
+                [_target, _player] remoteExecCall ["SOCOM_fnc_collectIntel", 2];
+            };
+        },
+        {
+            params ["_target"];
+            !(_target getVariable ["SOCOM_intelTaken", false])
+        },
+        {}, [], _offset, 3
+    ] call ace_interact_menu_fnc_createAction;
+    [_object, 0, [], _action] call ace_interact_menu_fnc_addActionToObject;
+}, [_object, _id, _offset]] call CBA_fnc_execNextFrame;
 true

@@ -19,6 +19,7 @@ if !(_unit canAdd _item) exitWith {
 };
 if ([_unit, _item, _data, _header] call ace_intelitems_fnc_addIntel) then {
     _object setVariable ["SOCOM_intelTaken", true, true];
+    deleteVehicle _object;
     (format ["Gesichert: %1", _header]) call _notify;
 } else {
     "Aufnahme fehlgeschlagen. Der Fund bleibt verfügbar." call _notify;
