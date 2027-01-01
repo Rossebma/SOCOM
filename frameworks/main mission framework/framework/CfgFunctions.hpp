@@ -13,9 +13,11 @@ class SOCOM {
         class spawnSupplyCrate {};
         class addVehicleSupplies { file = "framework\logistics\fn_addSupplyCrate.sqf"; };
     };
-    class Arsenal {
-        file = "framework\arsenal";
-        class addArsenal {};
+    class Intel {
+        file = "framework\intel";
+        class initIntel {};
+        class addIntel {};
+        class collectIntel {};
     };
     class Core {
         file = "framework\core";

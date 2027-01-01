@@ -13,10 +13,6 @@ class SOCOM {
         class spawnSupplyCrate {};
         class addVehicleSupplies { file = "framework\logistics\fn_addSupplyCrate.sqf"; };
     };
-    class Arsenal {
-        file = "framework\arsenal";
-        class addArsenal {};
-    };
     class Core {
         file = "framework\core";
         class configure { preInit = 1; };
