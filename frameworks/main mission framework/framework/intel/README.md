@@ -22,7 +22,7 @@ Bei einer eigenen RemoteExec-Freigabeliste binde `framework\CfgRemoteExec.hpp` i
 | ID | Gegenstand | Vorschlag für Eden |
 |---|---|---|
 | INT_01 | Kassenbuch | Land_Notepad_F |
-| INT_02 | Satellitenaufnahme | Land_FilePhotos_F |
+| INT_02 | Hofplan | Land_FilePhotos_F |
 | INT_03 | Mobiltelefon | Land_MobilePhone_smart_F |
 | INT_04 | Terminzettel | Land_Notepad_F |
 | INT_05 | Inventarliste | Land_File1_F |
@@ -36,7 +36,7 @@ Bei einer eigenen RemoteExec-Freigabeliste binde `framework\CfgRemoteExec.hpp` i
 | INT_13 | Vereinbarung | Land_File1_F |
 | INT_14 | Informantenbericht | Land_File2_F |
 | INT_15 | Geldgeber | Land_File1_F |
-| INT_16 | Straßenkarte | Land_Map_F |
+| INT_16 | Straßenkarte mit Markierungen | Land_Map_F |
 | INT_17 | Fotos | Land_Photos_V3_F |
 | INT_18 | Vermisstenliste | Land_File2_F |
 | INT_19 | Geschäftsunterlagen | Land_File1_F |
@@ -58,7 +58,7 @@ Das optionale fünfte Feld wählt den ACE-Gegenstand. Standard ist acex_intelite
 
 Für einen ACE-Fortschrittsbalken hänge die Suchdauer als Zahl in Sekunden an. Bei Standarddokumenten kann die Zahl direkt ins fünfte Feld. Nach einem expliziten ACE-Gegenstandstyp steht sie im sechsten Feld. Weitere Beispiele stehen auskommentiert in `config/intel.sqf`.
 
-INT_02 und INT_16 sind derzeit Textdokumente. INT_17 vergibt nach fünf Sekunden zwei Fotos. Die Kartenreferenz in INT_04 ist als abgerissen beschrieben. Die zusätzlichen Markierungen in INT_16 sind erzählerische Vorschläge.
+INT_02 und INT_16 vergeben jeweils ein Bild. INT_17 vergibt nach fünf Sekunden zwei Fotos. Die vier Bilddateien liegen im Ordner `images/` der Vorlage.
 
 ## Fotogröße auf der Karte
 
