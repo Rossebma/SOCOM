@@ -19,6 +19,13 @@ class SOCOM {
         class addIntel {};
         class collectIntel {};
     };
+    class Briefing {
+        file = "framework\briefing";
+        class addBriefing {};
+        class briefingSlides {};
+        class initBriefing { preInit = 1; };
+        class selectBriefingSlide {};
+    };
     class Core {
         file = "framework\core";
         class configure { preInit = 1; };
