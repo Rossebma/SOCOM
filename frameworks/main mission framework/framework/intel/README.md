@@ -50,7 +50,7 @@ Ergänze in `config/intel.sqf` weitere Zeilen im äußeren Array. Trenne Einträ
 ["INT_21", "Brief lesen", "Brief von Farid", ["Karim,", "Ruf mich bitte an."]]
 ```
 
-Das optionale fünfte Feld wählt den ACE-Gegenstand. Standard ist acex_intelitems_document. acex_intelitems_notepad ist beschreibbar. Für ein Foto übergib genau einen vorhandenen Bildpfad als Inhalt und acex_intelitems_photo als fünftes Feld. Beispiel für später, sobald die Datei existiert.
+Das optionale fünfte Feld wählt den ACE-Gegenstand. Standard ist acex_intelitems_document. acex_intelitems_notepad ist beschreibbar. Für Fotos übergib pro Aufnahme einen vorhandenen Bildpfad im Inhaltsarray und acex_intelitems_photo als fünftes Feld. Optional lassen sich die Titel mit `|` trennen. Bei einem gemeinsamen Titel nummeriert das Framework die Fotos. Beispiel für später, sobald die Datei existiert.
 
 ```sqf
 ["INT_02", "Aufnahme prüfen", "Luftbild", ["images\safran.jpg"], "acex_intelitems_photo"]
@@ -58,13 +58,17 @@ Das optionale fünfte Feld wählt den ACE-Gegenstand. Standard ist acex_intelite
 
 Für einen ACE-Fortschrittsbalken hänge die Suchdauer als Zahl in Sekunden an. Bei Standarddokumenten kann die Zahl direkt ins fünfte Feld. Nach einem expliziten ACE-Gegenstandstyp steht sie im sechsten Feld. Weitere Beispiele stehen auskommentiert in `config/intel.sqf`.
 
-INT_02, INT_16 und INT_17 sind derzeit Textdokumente. Die Kartenreferenz in INT_04 ist als abgerissen beschrieben. Die zusätzlichen Markierungen in INT_16 sind erzählerische Vorschläge.
+INT_02 und INT_16 sind derzeit Textdokumente. INT_17 vergibt nach fünf Sekunden zwei Fotos. Die Kartenreferenz in INT_04 ist als abgerissen beschrieben. Die zusätzlichen Markierungen in INT_16 sind erzählerische Vorschläge.
+
+## Fotogröße auf der Karte
+
+In `config/framework.sqf` legt `SOCOM_intelPhotoScale` die Größe des ACE-Fotofensters fest. `2.0` verdoppelt Breite und Höhe, soweit es der Bildschirm zulässt. Mit `1.0` gilt die ACE-Originalgröße. Das Seitenverhältnis bleibt erhalten. Der Faktor gilt für ACE-Intel-Fotos in der Mission.
 
 ## Verhalten und Test auf dem Dedicated Server
 
 - Der Finder erhält ein ACE-Intelitem und öffnet es über die ACE-Selbstinteraktion. Es gibt keinen automatischen Briefingeintrag für die Gruppe.
 - Bei der Registrierung entfernt das Modul vorhandene Skriptaktionen, sperrt den Inventarzugriff am Objekt und blendet seine ACE-Klassenaktionen aus. Verwende Requisiten ohne fest eingebaute Arma-Aktionen wie Türen oder Fahrzeuge.
-- Nach erfolgreicher Übergabe löscht der Server das Objekt für alle Spieler. Mehrere Objekte mit derselben ID bleiben separate Funde.
+- Nach erfolgreicher Übergabe aller zugehörigen Gegenstände löscht der Server das Objekt für alle Spieler. Mehrere Objekte mit derselben ID bleiben separate Funde.
 - Teste mit zwei Spielern zuerst den Laptop. Beide sollen am Laptop nur die Intel-Aktion sehen. Prüfe mit einem zweiten Laptop ohne Intel-ID, ob dessen ursprüngliche Aktionen weiter angezeigt werden. Bei gleichzeitiger Benutzung darf nur ein Spieler das Dokument erhalten.
 - Prüfe bei einem später beitretenden Spieler, dass der eingesammelte Laptop verschwunden ist.
 - Teste eine Suchdauer von vier Sekunden. Brich einmal mit Esc ab und suche anschließend erneut. Erst nach Ablauf soll der Fund ins Inventar gelangen.

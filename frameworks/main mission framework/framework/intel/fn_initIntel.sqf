@@ -22,7 +22,31 @@ private _rows = call compile preprocessFileLineNumbers "config\intel.sqf";
     };
     if (_id in SOCOM_intelEntries || {getNumber (configFile >> "CfgMagazines" >> _item >> "ace_intelitems_intel") != 1}) then {
         diag_log format ["[SOCOM Intel] Duplicate ID or invalid ACE item: %1 / %2", _id, _item];
-    } else {
-        SOCOM_intelEntries set [_id, [_label, _header, _lines joinString (toString [10]), _item, _duration]];
+        continue;
     };
+
+    private _items = [];
+    if (toLowerANSI _item == "acex_intelitems_photo") then {
+        private _photoCount = count _lines;
+        if (_photoCount == 0 || {_lines findIf {!(_x isEqualType "") || {trim _x == ""}} >= 0}) then {
+            diag_log format ["[SOCOM Intel] Ungültige Fotopfade: %1", _id];
+            continue;
+        };
+        private _titles = (_header splitString "|") apply {trim _x};
+        private _hasTitles = _photoCount > 1 && {count _titles == _photoCount} && {!("" in _titles)};
+        {
+            private _title = _header;
+            if (_hasTitles) then {
+                _title = _titles select _forEachIndex;
+            } else {
+                if (_photoCount > 1) then {
+                    _title = format ["%1 (%2/%3)", _header, _forEachIndex + 1, _photoCount];
+                };
+            };
+            _items pushBack [_title, trim _x];
+        } forEach _lines;
+    } else {
+        _items = [[_header, _lines joinString (toString [10])]];
+    };
+    SOCOM_intelEntries set [_id, [_label, _header, _items, _item, _duration]];
 } forEach _rows;

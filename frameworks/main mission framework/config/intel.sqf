@@ -5,9 +5,13 @@
     1. ID          Eindeutige Kennung in Anführungszeichen. Groß- und Kleinschreibung
                    wird beim Zuordnen ignoriert. In Eden dieselbe ID verwenden.
     2. Aktion      Beschriftung der ACE-Aktion am Objekt und des Fortschrittsbalkens.
-    3. Titel       Name des Fundes in der ACE-Intel-Auswahl.
+    3. Titel       Name des Fundes in der ACE-Intel-Auswahl. Bei mehreren Fotos
+                   einen gemeinsamen Titel oder je Foto einen mit | getrennten
+                   Titel in derselben Reihenfolge angeben. Ein gemeinsamer
+                   Titel wird automatisch nummeriert.
     4. Inhalt      Array aus Strings. Bei Dokumenten ist jeder String eine Textzeile.
-                   Bei Fotos genau einen Pfad relativ zur mission.sqm eintragen.
+                   Bei Fotos wird jeder Bildpfad ein eigener ACE-Gegenstand.
+                   Die Pfade sind relativ zur mission.sqm.
     5. Typ/Dauer   Optional. String für einen ACE-Intel-Gegenstand oder Zahl
                    für die Suchdauer eines Standarddokuments.
     6. Dauer       Optional nach einem Gegenstandstyp. Zahl in Sekunden, z. B. 4
@@ -16,7 +20,7 @@
     ACE-Gegenstandstypen
     - acex_intelitems_document   Schreibgeschütztes Dokument, Standard
     - acex_intelitems_notepad    Beschreibbarer Notizblock
-    - acex_intelitems_photo      Foto mit einem Bildpfad im vierten Feld
+    - acex_intelitems_photo      Ein ACE-Foto pro Bildpfad im vierten Feld
 
     Verwendung
     1. Ein Beispiel in das äußere Array übernehmen oder eine bestehende Zeile
@@ -31,7 +35,7 @@
 
     Mit Suchdauer startet ACE den Fortschrittsbalken. Abbrechen mit Esc lässt
     den Fund verfügbar. Nach Abschluss prüft der Server die Aufnahme. Bei
-    vollem Inventar bleibt der Fund verfügbar.
+    zu wenig Platz für alle noch offenen Gegenstände bleibt der Fund verfügbar.
 
     Beispiele zum Kopieren
 
@@ -46,6 +50,12 @@
 
     Foto, 2,5 Sekunden
     ["INT_BSP_FOTO", "Foto prüfen", "Luftbild", ["images\intel\safran.jpg"], "acex_intelitems_photo", 2.5]
+
+    Zwei Fotos mit eigenen Titeln, insgesamt 5 Sekunden Suchdauer
+    ["INT_BSP_FOTOS", "Fotos prüfen", "Luftbild | Detail", [
+        "images\intel\luftbild.jpg",
+        "images\intel\detail.jpg"
+    ], "acex_intelitems_photo", 5]
 */
 [
     ["INT_01", "Kassenbuch prüfen", "Ausgaben September", [
@@ -155,10 +165,10 @@
         "Der letzte Kreis liegt im Ortskern von Kunduz. Die Legende fehlt."
     ]],
 
-    ["INT_17", "Fotografien sichten", "Zwei beschriftete Fotos", [
-        "„Karim und Abdul Rahim“ – Die Männer stehen vor einem Haus. Dahinter sind große Felsen am Flussufer zu sehen.",
-        "„Karim und Farid Azizi“ – Im Innenhof hängen rote und blaue Sonnendächer."
-    ]],
+    ["INT_17", "Fotografien sichten", "Karim und Abdul Rahim | Karim und Farid Azizi", [
+        "images\int17_rahim.jpg",
+        "images\int17_azizi.jpg"
+    ], "acex_intelitems_photo", 5],
 
     ["INT_18", "Liste prüfen", "Vermisste · Juli bis September", [
         "Rashid Ahmadi – Geschäftsmann",
