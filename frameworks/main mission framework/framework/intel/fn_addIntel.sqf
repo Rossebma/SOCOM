@@ -39,21 +39,37 @@ if (!hasInterface) exitWith {true};
         SOCOM_intelFilteredClasses set [_type, true];
     };
 
+    (SOCOM_intelEntries get _id) params ["_label", "", "", "", "_duration"];
     private _action = [
-        "SOCOM_SearchIntel", (SOCOM_intelEntries get _id) select 0, "",
+        "SOCOM_SearchIntel", _label, "",
         {
-            params ["_target", "_player"];
-            if (isServer) then {
-                [_target, _player] call SOCOM_fnc_collectIntel;
-            } else {
-                [_target, _player] remoteExecCall ["SOCOM_fnc_collectIntel", 2];
+            params ["_target", "_player", "_actionArgs"];
+            _actionArgs params ["_label", "_duration", "_offset"];
+            private _args = [_target, _player, _offset];
+            private _finish = {
+                params ["_args"];
+                _args params ["_target", "_player"];
+                if (isServer) then {
+                    [_target, _player] call SOCOM_fnc_collectIntel;
+                } else {
+                    [_target, _player] remoteExecCall ["SOCOM_fnc_collectIntel", 2];
+                };
             };
+
+            if (_duration <= 0) exitWith {[_args] call _finish};
+            [_duration, _args, _finish, {}, _label, {
+                params ["_args"];
+                _args params ["_target", "_player", "_offset"];
+                !isNull _target
+                    && {!(_target getVariable ["SOCOM_intelTaken", false])}
+                    && {_player distance (_target modelToWorld _offset) <= 4}
+            }] call ace_common_fnc_progressBar;
         },
         {
             params ["_target"];
             !(_target getVariable ["SOCOM_intelTaken", false])
         },
-        {}, [], _offset, 3
+        {}, [_label, _duration, _offset], _offset, 3
     ] call ace_interact_menu_fnc_createAction;
     [_object, 0, [], _action] call ace_interact_menu_fnc_addActionToObject;
 }, [_object, _id, _offset]] call CBA_fnc_execNextFrame;

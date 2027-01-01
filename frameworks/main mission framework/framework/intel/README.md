@@ -56,6 +56,8 @@ Das optionale fünfte Feld wählt den ACE-Gegenstand. Standard ist acex_intelite
 ["INT_02", "Aufnahme prüfen", "Luftbild", ["images\safran.jpg"], "acex_intelitems_photo"]
 ```
 
+Für einen ACE-Fortschrittsbalken hänge die Suchdauer als Zahl in Sekunden an. Bei Standarddokumenten kann die Zahl direkt ins fünfte Feld. Nach einem expliziten ACE-Gegenstandstyp steht sie im sechsten Feld. Weitere Beispiele stehen auskommentiert in `config/intel.sqf`.
+
 INT_02, INT_16 und INT_17 sind derzeit Textdokumente. Die Kartenreferenz in INT_04 ist als abgerissen beschrieben. Die zusätzlichen Markierungen in INT_16 sind erzählerische Vorschläge.
 
 ## Verhalten und Test auf dem Dedicated Server
@@ -65,5 +67,6 @@ INT_02, INT_16 und INT_17 sind derzeit Textdokumente. Die Kartenreferenz in INT_
 - Nach erfolgreicher Übergabe löscht der Server das Objekt für alle Spieler. Mehrere Objekte mit derselben ID bleiben separate Funde.
 - Teste mit zwei Spielern zuerst den Laptop. Beide sollen am Laptop nur die Intel-Aktion sehen. Prüfe mit einem zweiten Laptop ohne Intel-ID, ob dessen ursprüngliche Aktionen weiter angezeigt werden. Bei gleichzeitiger Benutzung darf nur ein Spieler das Dokument erhalten.
 - Prüfe bei einem später beitretenden Spieler, dass der eingesammelte Laptop verschwunden ist.
+- Teste eine Suchdauer von vier Sekunden. Brich einmal mit Esc ab und suche anschließend erneut. Erst nach Ablauf soll der Fund ins Inventar gelangen.
 - Teste ein weiteres Objekt mit vollem Inventar. Nach dem Freimachen von Platz muss es weiter durchsuchbar sein.
 - Bei fehlender Aktion prüfe ID, Objektposition und RPT auf [SOCOM Intel]. Bei ausbleibender Antwort prüfe die RemoteExec-Freigabe.

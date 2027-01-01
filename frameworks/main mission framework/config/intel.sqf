@@ -1,5 +1,52 @@
-// ID, ACE-Aktion, Titel, Textzeilen, optionaler ACE-Magazinklassenname.
-// Ohne fünftes Feld entsteht ein schreibgeschütztes ACE-Dokument.
+/*
+    SOCOM Intel – Konfiguration für Missionsbauer
+
+    Jeder Eintrag ist ein Array. Die ersten vier Felder sind Pflicht.
+    1. ID          Eindeutige Kennung in Anführungszeichen. Groß- und Kleinschreibung
+                   wird beim Zuordnen ignoriert. In Eden dieselbe ID verwenden.
+    2. Aktion      Beschriftung der ACE-Aktion am Objekt und des Fortschrittsbalkens.
+    3. Titel       Name des Fundes in der ACE-Intel-Auswahl.
+    4. Inhalt      Array aus Strings. Bei Dokumenten ist jeder String eine Textzeile.
+                   Bei Fotos genau einen Pfad relativ zur mission.sqm eintragen.
+    5. Typ/Dauer   Optional. String für einen ACE-Intel-Gegenstand oder Zahl
+                   für die Suchdauer eines Standarddokuments.
+    6. Dauer       Optional nach einem Gegenstandstyp. Zahl in Sekunden, z. B. 4
+                   oder 2.5. Ohne Dauer oder bei 0 erfolgt die Aufnahme direkt.
+
+    ACE-Gegenstandstypen
+    - acex_intelitems_document   Schreibgeschütztes Dokument, Standard
+    - acex_intelitems_notepad    Beschreibbarer Notizblock
+    - acex_intelitems_photo      Foto mit einem Bildpfad im vierten Feld
+
+    Verwendung
+    1. Ein Beispiel in das äußere Array übernehmen oder eine bestehende Zeile
+       ändern. Einträge mit Kommas trennen. Hinter dem letzten Eintrag im
+       Array steht kein Komma.
+    2. Für Fotos die Datei mit der Mission ablegen, z. B. unter images\intel.
+       Der relative Pfad verwendet einfache Backslashes.
+    3. Im Init-Feld eines vernetzten Eden-Requisits die ID zuweisen.
+       [this, "INT_BSP_FOTO"] call SOCOM_fnc_addIntel;
+       Optional setzt [0, 0, 0.8] als drittes Argument die Aktion 80 cm höher.
+    4. Mission neu starten bzw. nach Änderungen erneut als PBO exportieren.
+
+    Mit Suchdauer startet ACE den Fortschrittsbalken. Abbrechen mit Esc lässt
+    den Fund verfügbar. Nach Abschluss prüft der Server die Aufnahme. Bei
+    vollem Inventar bleibt der Fund verfügbar.
+
+    Beispiele zum Kopieren
+
+    Standarddokument, sofort
+    ["INT_BSP_BRIEF", "Brief lesen", "Brief von Farid", ["Karim,", "Ruf mich an."]]
+
+    Standarddokument, 4 Sekunden
+    ["INT_BSP_AKTE", "Akte durchsuchen", "Lieferschein", ["Lieferung eingetroffen."], 4]
+
+    Beschreibbarer Notizblock, sofort
+    ["INT_BSP_NOTIZ", "Notiz lesen", "Notizen", ["Abholung am Freitag."], "acex_intelitems_notepad"]
+
+    Foto, 2,5 Sekunden
+    ["INT_BSP_FOTO", "Foto prüfen", "Luftbild", ["images\intel\safran.jpg"], "acex_intelitems_photo", 2.5]
+*/
 [
     ["INT_01", "Kassenbuch prüfen", "Ausgaben September", [
         "02.09. Werkstatt südlich von Darya Yu – 45.000 AFN",
